@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEEP — Inscrição</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --navy-deep: #050B1A;
+    --navy: #0A1430;
+    --navy-mid: #102050;
+    --blue: #1E5FD9;
+    --cyan: #29C5F6;
+    --ice: #B9E8FB;
+    --white: #FFFFFF;
+    --text-muted: #8CA3C9;
+    --green: #2ECC8B;
+    --red: #FF5B6E;
+    --card-bg: #0D1838;
+    --border: #233566;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--navy-deep);
+    color: var(--white);
+    min-height: 100vh;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    background: radial-gradient(ellipse at 50% 0%, var(--navy-mid) 0%, var(--navy-deep) 70%);
+    padding: 36px 20px 70px;
+    text-align: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(41,197,246,0.15), transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(30,95,217,0.2), transparent 45%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-tag {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.25em;
+    color: var(--ice); text-transform: uppercase; margin-bottom: 18px;
+  }
+  .hero-retiro {
+    font-family: 'Inter', sans-serif; font-weight: 400; font-style: italic;
+    font-size: 15px; color: var(--text-muted); letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 2px;
+  }
+  .hero-logo {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(56px, 18vw, 96px);
+    line-height: 0.95;
+    background: linear-gradient(180deg, #3B7FE8 0%, var(--cyan) 55%, #5FDBFF 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    letter-spacing: 0.01em;
+    filter: drop-shadow(0 6px 24px rgba(41,197,246,0.35));
+  }
+  .hero-sub {
+    font-size: 13px; font-weight: 700; letter-spacing: 0.12em;
+    color: var(--white); text-transform: uppercase; margin-top: 6px;
+    opacity: 0.9; font-style: italic;
+  }
+  .hero-datebox {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 22px;
+    border: 1.5px solid var(--ice);
+    border-radius: 4px;
+    padding: 10px 22px;
+  }
+  .hero-datebox span { font-weight: 800; font-size: 18px; letter-spacing: 0.04em; }
+  .hero-datebox .small { font-weight: 500; font-size: 13px; color: var(--text-muted); }
+
+  /* ===== CONTAINER ===== */
+  .container { max-width: 600px; margin: -36px auto 40px; padding: 0 16px; position: relative; z-index: 2; }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    padding: 26px 24px;
+    margin-bottom: 18px;
+  }
+
+  /* ===== LOTE BANNER ===== */
+  .lote-info {
+    border-radius: 12px; padding: 16px 18px; margin-bottom: 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    background: linear-gradient(120deg, rgba(41,197,246,0.12), rgba(30,95,217,0.08));
+    border: 1px solid #1C4A8C;
+  }
+  .lote-info.encerrado { background: #14193B; border-color: var(--border); }
+  .lote-info-text .tag {
+    font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 3px 10px; border-radius: 100px; background: var(--cyan); color: var(--navy-deep);
+    display: inline-block; margin-bottom: 7px;
+  }
+  .lote-info-text h3 { font-size: 16px; color: var(--white); font-weight: 800; }
+  .lote-info-text p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .lote-info-preco { font-family: 'Archivo Black', sans-serif; font-size: 26px; color: var(--cyan); }
+
+  h2.section-title {
+    font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ice); margin-bottom: 16px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .form-group { margin-bottom: 16px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: var(--white); margin-bottom: 6px; }
+  label .req { color: var(--cyan); }
+  label .hint { display: block; font-size: 11px; color: var(--text-muted); font-weight: 400; margin-top: 2px; }
+  input[type="text"], input[type="tel"], input[type="number"], select, textarea {
+    width: 100%; padding: 12px 14px;
+    background: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 16px; color: var(--white);
+    outline: none; transition: border-color 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  input::placeholder, textarea::placeholder { color: #5A6C92; }
+  input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
+  textarea { resize: vertical; min-height: 70px; }
+  select option { background: var(--navy); }
+
+  .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  /* Pagamento */
+  .pag-group { display: flex; flex-direction: column; gap: 10px; }
+  .pag-opcao {
+    border: 2px solid var(--border); border-radius: 10px; padding: 13px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .pag-opcao:hover { border-color: #3D5694; }
+  .pag-opcao.selecionado { border-color: var(--cyan); background: rgba(41,197,246,0.08); }
+  .pag-opcao-left { display: flex; align-items: center; gap: 12px; }
+  .pag-icon { font-size: 20px; }
+  .pag-radio {
+    width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border);
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .pag-opcao.selecionado .pag-radio { border-color: var(--cyan); }
+  .pag-radio.checked::after { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--cyan); }
+  .pag-nome { font-weight: 700; font-size: 14px; }
+
+  /* Crianças */
+  .crianca-box {
+    background: var(--navy); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 12px;
+  }
+  .crianca-box .crianca-titulo { font-weight: 700; font-size: 13px; color: var(--white); margin-bottom: 2px; }
+  .crianca-box .crianca-info { font-size: 11.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .crianca-box.gratis .crianca-info { color: var(--green); }
+  .qtd-control { display: flex; align-items: center; gap: 14px; }
+  .qtd-btn {
+    width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--card-bg); color: var(--white); font-size: 18px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .qtd-btn:hover { border-color: var(--cyan); }
+  .qtd-valor { font-family: 'Archivo Black', sans-serif; font-size: 22px; min-width: 30px; text-align: center; }
+
+  /* Resumo de valores */
+  .resumo-valores {
+    background: var(--navy); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; margin-top: 6px;
+  }
+  .resumo-linha { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; color: var(--text-muted); }
+  .resumo-linha.total { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 12px; font-weight: 800; font-size: 17px; color: var(--white); }
+  .resumo-linha.total .val { color: var(--cyan); font-family: 'Archivo Black', sans-serif; }
+
+  /* Termo */
+  .termo-box {
+    background: var(--navy); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; margin-bottom: 14px; max-height: 180px; overflow-y: auto;
+    font-size: 12.5px; line-height: 1.7; color: var(--text-muted);
+  }
+  .termo-check {
+    display: flex; align-items: flex-start; gap: 10px; cursor: pointer;
+    padding: 4px 2px;
+  }
+  .termo-check input[type="checkbox"] {
+    width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: var(--cyan); cursor: pointer;
+  }
+  .termo-check span { font-size: 13px; color: var(--white); font-weight: 600; line-height: 1.5; }
+
+  /* Observações */
+  .obs-lista { display: flex; flex-direction: column; gap: 10px; }
+  .obs-item { display: flex; gap: 10px; font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+  .obs-item .bullet { color: var(--cyan); flex-shrink: 0; }
+  .obs-item strong { color: var(--white); }
+
+  .btn-enviar {
+    width: 100%; padding: 17px; background: linear-gradient(135deg, var(--blue), var(--cyan));
+    color: var(--navy-deep); border: none; border-radius: 11px;
+    font-size: 16px; font-weight: 800; letter-spacing: 0.02em; cursor: pointer;
+    transition: opacity 0.2s; margin-top: 8px; text-transform: uppercase;
+  }
+  .btn-enviar:hover { opacity: 0.9; }
+  .btn-enviar:disabled { background: #3A4666; color: #6C7A9C; cursor: not-allowed; }
+
+  .sucesso { display: none; text-align: center; padding: 36px 24px; }
+  .sucesso.show { display: block; }
+  .sucesso-icon { font-size: 52px; margin-bottom: 16px; }
+  .sucesso h2 { font-family: 'Archivo Black', sans-serif; color: var(--cyan); font-size: 24px; margin-bottom: 10px; }
+  .sucesso p { color: var(--text-muted); font-size: 14px; margin-bottom: 22px; line-height: 1.6; }
+  .sucesso .resumo { background: var(--navy); border-radius: 10px; padding: 18px; text-align: left; font-size: 13px; margin-bottom: 10px; }
+  .sucesso .resumo div { padding: 6px 0; display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); }
+  .sucesso .resumo div:last-child { border-bottom: none; font-weight: 800; color: var(--cyan); }
+
+  .erro-msg {
+    background: rgba(255,91,110,0.12); color: var(--red); border: 1px solid rgba(255,91,110,0.3);
+    border-radius: 8px; padding: 12px 14px; font-size: 13px; margin-bottom: 16px; display: none;
+  }
+  .erro-msg.show { display: block; }
+
+  .footer-info { text-align: center; font-size: 12px; color: var(--text-muted); padding: 0 20px 30px; }
+
+  @media (max-width: 480px) {
+    .lote-info { flex-direction: column; align-items: flex-start; }
+    .form-row-2 { grid-template-columns: 1fr; }
+    .hero { padding: 28px 16px 60px; }
+    .hero-datebox { padding: 8px 16px; gap: 7px; }
+    .hero-datebox span { font-size: 15px; }
+    .card { padding: 20px 18px; border-radius: 14px; }
+    .container { margin-top: -44px; padding: 0 12px; }
+    .pag-opcao { padding: 12px 14px; }
+    .qtd-btn { width: 40px; height: 40px; }
+    .btn-enviar { font-size: 15px; padding: 16px; }
+    .termo-box { max-height: 150px; font-size: 12px; }
+  }
+
+  @media (max-width: 360px) {
+    .hero-datebox { flex-wrap: wrap; justify-content: center; }
+  }
+
+  /* Garante boa área de toque em todos os elementos interativos no mobile */
+  @media (pointer: coarse) {
+    .pag-opcao, .qtd-btn, .btn-enviar, .termo-check, input, select, textarea {
+      min-height: 44px;
+    }
+    .qtd-btn { min-height: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">AD Anápolis · Monte Sinai</div>
+    <div class="hero-retiro">Retiro</div>
+    <div class="hero-logo">DEEP</div>
+    <div class="hero-sub">Inscrições Abertas</div>
+    <div class="hero-datebox">
+      <span>07 a 10</span>
+      <span class="small">FEV</span>
+      <span>—</span>
+      <span>2027</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="card" id="cardFormulario">
+    <div id="loteAtualInfo" class="lote-info">
+      <div class="lote-info-text">
+        <span class="tag">Lote Atual</span>
+        <h3 id="loteAtualNome">Carregando...</h3>
+        <p id="loteAtualPeriodo"></p>
+      </div>
+      <div class="lote-info-preco" id="loteAtualPreco">—</div>
+    </div>
+
+    <div class="erro-msg" id="erroMsg"></div>
+
+    <h2 class="section-title">Seus Dados</h2>
+    <div class="form-group">
+      <label>Nome completo <span class="req">*</span></label>
+      <input type="text" id="p-nome" placeholder="Digite seu nome completo">
+    </div>
+    <div class="form-group">
+      <label>WhatsApp <span class="req">*</span></label>
+      <input type="tel" id="p-whats" placeholder="(86) 9 0000-0000">
+    </div>
+    <div class="form-group">
+      <label>Faixa Etária <span class="req">*</span>
+        <span class="hint">Define o valor da sua inscrição automaticamente.</span>
+      </label>
+      <div class="pag-group" id="faixaGroup">
+        <div class="pag-opcao" data-faixa="912" onclick="selecionarFaixa('912')">
+          <div class="pag-opcao-left">
+            <span class="pag-icon">🧒</span>
+            <span class="pag-nome">09 a 12 anos <small style="color:var(--text-muted); font-weight:500">— meia entrada</small></span>
+          </div>
+          <div class="pag-radio" id="faixaradio-912"></div>
+        </div>
+        <div class="pag-opcao" data-faixa="13mais" onclick="selecionarFaixa('13mais')">
+          <div class="pag-opcao-left">
+            <span class="pag-icon">🙋</span>
+            <span class="pag-nome">A partir de 13 anos <small style="color:var(--text-muted); font-weight:500">— valor integral</small></span>
+          </div>
+          <div class="pag-radio" id="faixaradio-13mais"></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:24px">Filhos (se for levar)</h2>
+
+    <div class="crianca-box gratis">
+      <div class="crianca-titulo">Filhos de 0 a 8 anos</div>
+      <div class="crianca-info">✓ Não será cobrada inscrição para essa faixa etária</div>
+      <div class="qtd-control">
+        <button type="button" class="qtd-btn" onclick="alterarQtd('c08', -1)">−</button>
+        <div class="qtd-valor" id="qtd-c08">0</div>
+        <button type="button" class="qtd-btn" onclick="alterarQtd('c08', 1)">+</button>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:24px">Forma de Pagamento</h2>
+    <div class="pag-group" id="pagGroup">
+      <div class="pag-opcao" data-pag="pix" onclick="selecionarPagamento('pix')">
+        <div class="pag-opcao-left">
+          <span class="pag-icon">💠</span>
+          <span class="pag-nome">PIX</span>
+        </div>
+        <div class="pag-radio" id="pagradio-pix"></div>
+      </div>
+      <div class="pag-opcao" data-pag="dinheiro" onclick="selecionarPagamento('dinheiro')">
+        <div class="pag-opcao-left">
+          <span class="pag-icon">💵</span>
+          <span class="pag-nome">Dinheiro</span>
+        </div>
+        <div class="pag-radio" id="pagradio-dinheiro"></div>
+      </div>
+      <div class="pag-opcao" data-pag="cartao" onclick="selecionarPagamento('cartao')">
+        <div class="pag-opcao-left">
+          <span class="pag-icon">💳</span>
+          <span class="pag-nome">Cartão</span>
+        </div>
+        <div class="pag-radio" id="pagradio-cartao"></div>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:24px">Resumo</h2>
+    <div class="resumo-valores" id="resumoValores"></div>
+
+    <h2 class="section-title" style="margin-top:24px">Observações do Retiro</h2>
+    <div class="obs-lista">
+      <div class="obs-item"><span class="bullet">›</span><span>O retiro começará <strong>domingo, dia 07/02</strong>, com chegada antes do culto de abertura.</span></div>
+      <div class="obs-item"><span class="bullet">›</span><span>O retiro encerrará <strong>quarta, dia 10/02</strong>, após o café da manhã.</span></div>
+      <div class="obs-item"><span class="bullet">›</span><span>Todos deverão levar <strong>roupas para piscina</strong> (meninas: shorts e blusa que não fique transparente ao molhar; meninos: bermudas). Cada participante se compromete a colaborar com os trabalhos de limpeza.</span></div>
+      <div class="obs-item"><span class="bullet">›</span><span>Deverá ser levada a <strong>Bíblia</strong>.</span></div>
+      <div class="obs-item"><span class="bullet">›</span><span>Leve sua <strong>garrafinha de água</strong> para se hidratar durante o dia.</span></div>
+      <div class="obs-item"><span class="bullet">›</span><span>Em caso de desistência após o pagamento da taxa de inscrição, <strong>não será possível devolver o valor</strong>, pois já terá sido investido nos custos do retiro.</span></div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:24px">Termo de Responsabilidade</h2>
+    <div class="termo-box">
+      Declaro que li com cuidado a Ficha de Inscrição do Retiro e por livre e espontânea vontade concordo em efetuar o pagamento do valor da inscrição e permanecer no sítio no qual ele acontecerá durante os dias de retiro, saindo somente em emergência, além de obedecer todas as normas do mesmo. Estou consciente de que um retiro é uma tarefa séria, que me ajudará a compreender o propósito de Deus para minha vida e reafirmo ter capacidade para realizá-lo. Portanto, certifico que toda a informação que dei é correta e que irei cumprir com esse compromisso.
+    </div>
+    <label class="termo-check">
+      <input type="checkbox" id="p-termo">
+      <span>Li e concordo com o termo de responsabilidade acima</span>
+    </label>
+
+    <button class="btn-enviar" id="btnEnviar" onclick="enviarInscricao()" style="margin-top:18px">Confirmar Inscrição</button>
+  </div>
+
+  <div class="card sucesso" id="cardSucesso">
+    <div class="sucesso-icon">🌊</div>
+    <h2>Inscrição Confirmada!</h2>
+    <p>Sua vaga no DEEP foi reservada com sucesso. Em breve um organizador vai falar com você pelo WhatsApp.</p>
+    <div class="resumo" id="resumoSucesso"></div>
+  </div>
+
+</div>
+
+<div class="footer-info">Dúvidas? Fale com a equipe organizadora do Retiro DEEP.</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+// ⚠️ CONFIGURAÇÃO — substitua pelos valores do SEU projeto Supabase
+const SUPABASE_URL = 'https://nbwqagmxkmuplrcuvgea.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5id3FhZ214a211cGxyY3V2Z2VhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIwNTMxNzQsImV4cCI6MjA5NzYyOTE3NH0.8nQz6bzs8riaqLBZngTaB-om6fSGJXzQ7yu4llzejz0';
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// ======== CONFIGURAÇÃO DOS LOTES ========
+const LOTES = [
+  { numero: 1, nome: '1º Lote', preco: 200, inicio: '2026-06-01', fim: '2026-09-30' },
+  { numero: 2, nome: '2º Lote', preco: 250, inicio: '2026-10-01', fim: '2026-12-31' },
+  { numero: 3, nome: '3º Lote', preco: 300, inicio: '2027-01-01', fim: '2027-02-05' },
+];
+
+let pagamentoSelecionado = null;
+let faixaSelecionada = null;
+let qtdC08 = 0;
+
+function hojeStr() { return new Date().toISOString().split('T')[0]; }
+
+function loteVigente() {
+  const hoje = hojeStr();
+  // Se já passou de todos, considera o último; se ainda não começou o 1º, considera o 1º como referência de preço (mas trava o envio)
+  for (const l of LOTES) {
+    if (hoje >= l.inicio && hoje <= l.fim) return l;
+  }
+  if (hoje > LOTES[LOTES.length - 1].fim) return null; // encerrado
+  return LOTES[0]; // ainda não começou
+}
+
+function formatarData(dataStr) {
+  const [ano, mes, dia] = dataStr.split('-');
+  const meses = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  return `${dia} ${meses[parseInt(mes)-1]}`;
+}
+
+function fmt(v) {
+  return 'R$ ' + Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function renderLoteAtual() {
+  const atual = loteVigente();
+  const el = document.getElementById('loteAtualInfo');
+  const hoje = hojeStr();
+
+  if (!atual || hoje > LOTES[LOTES.length - 1].fim) {
+    el.classList.add('encerrado');
+    document.getElementById('loteAtualNome').textContent = 'Inscrições encerradas';
+    document.getElementById('loteAtualPeriodo').textContent = 'O prazo de todos os lotes já se encerrou';
+    document.getElementById('loteAtualPreco').textContent = '—';
+    document.getElementById('btnEnviar').disabled = true;
+    document.getElementById('btnEnviar').textContent = 'Inscrições Encerradas';
+    return null;
+  }
+
+  document.getElementById('loteAtualNome').textContent = atual.nome + ' em andamento';
+  document.getElementById('loteAtualPeriodo').textContent = `Válido até ${formatarData(atual.fim)} · depois o valor sobe`;
+  document.getElementById('loteAtualPreco').textContent = fmt(atual.preco);
+  return atual;
+}
+
+function alterarQtd(campo, delta) {
+  qtdC08 = Math.max(0, Math.min(10, qtdC08 + delta));
+  document.getElementById('qtd-c08').textContent = qtdC08;
+  renderResumo();
+}
+
+function selecionarPagamento(p) {
+  pagamentoSelecionado = p;
+  document.querySelectorAll('#pagGroup .pag-opcao').forEach(el => el.classList.remove('selecionado'));
+  document.querySelectorAll('#pagGroup .pag-radio').forEach(el => el.classList.remove('checked'));
+  document.querySelector(`#pagGroup .pag-opcao[data-pag="${p}"]`).classList.add('selecionado');
+  document.getElementById(`pagradio-${p}`).classList.add('checked');
+}
+
+function selecionarFaixa(f) {
+  faixaSelecionada = f;
+  document.querySelectorAll('#faixaGroup .pag-opcao').forEach(el => el.classList.remove('selecionado'));
+  document.querySelectorAll('#faixaGroup .pag-radio').forEach(el => el.classList.remove('checked'));
+  document.querySelector(`#faixaGroup .pag-opcao[data-faixa="${f}"]`).classList.add('selecionado');
+  document.getElementById(`faixaradio-${f}`).classList.add('checked');
+  renderResumo();
+}
+
+function valorPorFaixa(faixa, precoLote) {
+  if (faixa === '912') return precoLote / 2;
+  if (faixa === '13mais') return precoLote;
+  return null; // ainda não selecionou
+}
+
+function renderResumo() {
+  const atual = loteVigente();
+  const el = document.getElementById('resumoValores');
+  if (!atual) { el.innerHTML = ''; return; }
+
+  const valorInscrito = valorPorFaixa(faixaSelecionada, atual.preco);
+  const total = valorInscrito || 0;
+
+  let labelInscrito = 'Sua inscrição';
+  let valorInscritoTxt = '<span style="color:var(--text-muted)">Selecione sua faixa etária</span>';
+  if (faixaSelecionada === '912') {
+    labelInscrito = 'Sua inscrição (09 a 12 anos · meia)';
+    valorInscritoTxt = fmt(valorInscrito);
+  } else if (faixaSelecionada === '13mais') {
+    labelInscrito = 'Sua inscrição (a partir de 13 anos)';
+    valorInscritoTxt = fmt(valorInscrito);
+  }
+
+  let html = `<div class="resumo-linha"><span>${labelInscrito}</span><span>${valorInscritoTxt}</span></div>`;
+  if (qtdC08 > 0) {
+    html += `<div class="resumo-linha"><span>${qtdC08} filho(s) de 0 a 8 anos</span><span style="color:var(--green)">Gratuito</span></div>`;
+  }
+  html += `<div class="resumo-linha total"><span>Total</span><span class="val">${valorInscrito !== null ? fmt(total) : '—'}</span></div>`;
+  el.innerHTML = html;
+}
+
+function mostrarErro(msg) {
+  const el = document.getElementById('erroMsg');
+  el.textContent = msg;
+  el.classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function ocultarErro() { document.getElementById('erroMsg').classList.remove('show'); }
+
+async function enviarInscricao() {
+  ocultarErro();
+  const nome = document.getElementById('p-nome').value.trim();
+  const whats = document.getElementById('p-whats').value.trim();
+  const termoAceito = document.getElementById('p-termo').checked;
+  const atual = loteVigente();
+  const hoje = hojeStr();
+
+  if (!atual || hoje > LOTES[LOTES.length - 1].fim) return mostrarErro('As inscrições já foram encerradas.');
+  if (!nome) return mostrarErro('Por favor, informe seu nome completo.');
+  if (!whats) return mostrarErro('Por favor, informe seu WhatsApp para contato.');
+  if (!faixaSelecionada) return mostrarErro('Selecione sua faixa etária.');
+  if (!pagamentoSelecionado) return mostrarErro('Selecione a forma de pagamento.');
+  if (!termoAceito) return mostrarErro('É necessário concordar com o termo de responsabilidade para continuar.');
+
+  const valorInscrito = valorPorFaixa(faixaSelecionada, atual.preco);
+  const valorTotal = valorInscrito;
+  const faixaTexto = faixaSelecionada === '912' ? '09 a 12 anos' : 'a partir de 13 anos';
+
+  const btn = document.getElementById('btnEnviar');
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+
+  try {
+    const { error } = await supabase.from('inscricoes').insert({
+      nome,
+      whatsapp: whats,
+      lote: atual.numero,
+      valor_lote: valorTotal,
+      pago: 0,
+      forma_pagamento: pagamentoSelecionado,
+      status: 'pendente',
+      observacoes: `Faixa etária do inscrito: ${faixaTexto} (valor: ${fmt(valorInscrito)}) | Filhos 0-8 anos: ${qtdC08} (gratuito)`,
+      origem: 'formulario_publico'
+    });
+    if (error) throw error;
+
+    document.getElementById('cardFormulario').style.display = 'none';
+    document.getElementById('resumoSucesso').innerHTML = `
+      <div><span>Nome:</span><strong>${nome}</strong></div>
+      <div><span>Lote:</span><strong>${atual.nome}</strong></div>
+      <div><span>Faixa etária:</span><strong>${faixaTexto}</strong></div>
+      ${qtdC08 > 0 ? `<div><span>Filhos 0-8 anos:</span><strong>${qtdC08} (gratuito)</strong></div>` : ''}
+      <div><span>Total a pagar:</span><strong>${fmt(valorTotal)}</strong></div>
+    `;
+    document.getElementById('cardSucesso').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    console.error(err);
+    mostrarErro('Não foi possível enviar sua inscrição. Verifique sua conexão e tente novamente.');
+    btn.disabled = false;
+    btn.textContent = 'Confirmar Inscrição';
+  }
+}
+
+// INIT
+renderLoteAtual();
+renderResumo();
+</script>
+</body>
+</html>
